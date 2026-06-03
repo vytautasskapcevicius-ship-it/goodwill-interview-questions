@@ -99,9 +99,10 @@
   @media print{
     .bar,.cover:before,.ans-toggle{display:none}
     body{background:#fff;padding-bottom:0}
-    .q:not(.sel){display:none}
-    .q.sel{border:1px solid #ccc;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
-    .q.sel .ans{display:block!important}
+    /* when a shot list is selected, print only those */
+    body.has-sel .q:not(.sel){display:none}
+    .q{border:1px solid #ccc;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+    .q .ans{display:block!important}
     .q .chk{display:none}
     .run,.strategy{break-inside:avoid}
     .print-hide{display:none}
@@ -263,18 +264,18 @@
 <!-- STICKY BAR -->
 <div class="bar">
   <div class="wrap">
-    <div class="count">Shot list: <b id="cnt">0</b> selected</div>
+    <div class="count">Shot list: <b id="cnt">0</b> selected <span style="font-weight:400;color:var(--slate);text-transform:none;letter-spacing:0;font-family:Inter">— none selected prints all</span></div>
     <div class="actions">
       <button class="btn btn-s" onclick="toggleAllAns()">Expand all answers</button>
       <button class="btn btn-s" onclick="clearAll()">Clear</button>
-      <button class="btn btn-p" onclick="window.print()">Print shot list + answers</button>
+      <button class="btn btn-p" onclick="window.print()">Print Q + A</button>
     </div>
   </div>
 </div>
 
 <script>
   var cards=document.querySelectorAll('.q');
-  function refresh(){document.getElementById('cnt').textContent=document.querySelectorAll('.q.sel').length;}
+  function refresh(){var n=document.querySelectorAll('.q.sel').length;document.getElementById('cnt').textContent=n;document.body.classList.toggle('has-sel',n>0);}
   cards.forEach(function(c){
     var chk=c.querySelector('.chk');
     chk.addEventListener('click',function(e){e.stopPropagation();c.classList.toggle('sel');refresh();});
