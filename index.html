@@ -266,7 +266,7 @@
   <div class="wrap">
     <div class="count">Shot list: <b id="cnt">0</b> selected <span style="font-weight:400;color:var(--slate);text-transform:none;letter-spacing:0;font-family:Inter">— none selected prints all</span></div>
     <div class="actions">
-      <button class="btn btn-s" onclick="toggleAllAns()">Expand all answers</button>
+      <button class="btn btn-s" onclick="toggleAllAns()">Collapse all answers</button>
       <button class="btn btn-s" onclick="clearAll()">Clear</button>
       <button class="btn btn-p" onclick="window.print()">Print Q + A</button>
     </div>
@@ -284,7 +284,9 @@
       tog.textContent=c.classList.contains('open')?'▾ Hide answer':'▸ Talking points';});}
   });
   function clearAll(){cards.forEach(function(c){c.classList.remove('sel');});refresh();}
-  var allOpen=false;
+  /* answers visible by default */
+  var allOpen=true;
+  cards.forEach(function(c){var tog=c.querySelector('.ans-toggle');if(tog){c.classList.add('open');tog.textContent='▾ Hide answer';}});
   function toggleAllAns(){
     allOpen=!allOpen;
     cards.forEach(function(c){
