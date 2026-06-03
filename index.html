@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Host Interview Questions + Answers — Vytas Skapcevicius | Goodwill Financial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E3A5C; --navy-d:#0A2C46;
+    --cerulean:#0099CC; --cerulean-d:#0079A3;
+    --gold:#F5B315; --gold-d:#D89A00;
+    --olive:#8A9A00; --teal:#0E8C7F;
+    --slate:#5A6470; --ink:#1A2027;
+    --mist:#F4F6F8; --line:#E5EAEF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;background:var(--mist)}
+  h1,h2,h3,.display{font-family:'Oswald',sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:0 28px}
+  a{color:var(--cerulean-d)}
+
+  /* COVER */
+  .cover{background:linear-gradient(155deg,var(--navy) 0%,var(--navy-d) 100%);color:#fff;padding:54px 0 46px;position:relative;overflow:hidden}
+  .cover:before{content:"";position:absolute;right:-120px;top:-90px;width:380px;height:380px;border-radius:30% 70% 65% 35%/40% 40% 60% 60%;background:rgba(255,255,255,.04)}
+  .cover .kick{font-family:'Oswald';text-transform:uppercase;letter-spacing:5px;font-size:12px;color:var(--gold);font-weight:600}
+  .cover h1{font-size:46px;font-weight:700;text-transform:uppercase;line-height:1;margin:12px 0 14px}
+  .cover p{color:#AFC0CE;font-size:16px;max-width:640px}
+  .cover .meta{margin-top:24px;font-family:'Oswald';letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#7E94A6}
+
+  /* STRATEGY BOX */
+  .strategy{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:26px 28px;margin:34px 0}
+  .strategy h2{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-d);margin-bottom:12px}
+  .strategy p{font-size:15px;color:var(--ink);margin-bottom:10px}
+  .strategy p:last-child{margin-bottom:0}
+  .strategy b{color:var(--navy)}
+  .howto{background:#fff;border:1px dashed var(--cerulean);border-radius:10px;padding:14px 18px;margin-top:16px;font-size:13.5px;color:var(--slate)}
+  .howto b{color:var(--navy)}
+
+  /* SECTIONS */
+  .sec{margin:40px 0}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .sec-head .dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+  .sec-head h2{font-size:24px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;line-height:1}
+  .sec-sub{color:var(--slate);font-size:14px;margin:0 0 18px 26px}
+
+  /* QUESTION CARD */
+  .q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;transition:.15s;border-left:4px solid var(--line)}
+  .q:hover{box-shadow:0 4px 16px rgba(14,58,92,.08)}
+  .q.sel{border-left-color:var(--gold);background:#FFFDF6}
+  .q .chk{width:26px;height:26px;border:2px solid var(--line);border-radius:7px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;background:#fff;transition:.15s;margin-top:1px;user-select:none}
+  .q .chk:after{content:"✓";opacity:0;transition:.15s}
+  .q.sel .chk{background:var(--gold);border-color:var(--gold)}
+  .q.sel .chk:after{opacity:1}
+  .q .body{flex:1}
+  .q .qt{font-size:16px;font-weight:600;color:var(--ink);line-height:1.4}
+  .q .note{font-size:13px;color:var(--slate);margin-top:5px;font-style:italic}
+  .q .tag{display:inline-block;font-family:'Oswald';font-size:10px;letter-spacing:1px;text-transform:uppercase;font-weight:600;padding:2px 8px;border-radius:20px;color:#fff;margin-top:8px;vertical-align:middle}
+  .ans-toggle{display:inline-block;margin:10px 0 0 10px;font-family:'Oswald';font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:600;color:var(--cerulean-d);background:none;border:none;cursor:pointer;padding:2px 0}
+  .ans-toggle:hover{color:var(--navy)}
+  .ans{display:none;margin-top:12px;padding:14px 16px;background:var(--mist);border-radius:10px;border-left:3px solid var(--cerulean);font-size:14.5px;line-height:1.6;color:#243240}
+  .q.open .ans{display:block}
+  .ans .lab{font-family:'Oswald';text-transform:uppercase;letter-spacing:1.5px;font-size:10px;color:var(--cerulean-d);font-weight:600;display:block;margin-bottom:6px}
+  .ans em{color:var(--gold-d);font-style:normal;font-weight:600}
+
+  /* accent variants */
+  .sig .dot{background:var(--gold)} .sig .q{border-left-color:var(--gold)} .sig .tag{background:var(--gold-d)}
+  .cli .dot{background:var(--cerulean)} .cli .tag{background:var(--cerulean)}
+  .agt .dot{background:var(--navy)} .agt .tag{background:var(--navy)}
+  .eth .dot{background:var(--teal)} .eth .tag{background:var(--teal)}
+  .fam .dot{background:var(--olive)} .fam .tag{background:var(--olive)}
+  .dd{background:#fff!important;color:var(--gold-d)!important;border:1px solid var(--gold)}
+
+  /* RUN IT */
+  .run{background:var(--navy);color:#fff;border-radius:16px;padding:32px;margin:44px 0}
+  .run h2{color:#fff;font-size:22px;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+  .run ul{list-style:none}
+  .run li{padding:9px 0 9px 26px;position:relative;color:#D4DEE7;font-size:14.5px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .run li:last-child{border-bottom:none}
+  .run li:before{content:"→";position:absolute;left:0;color:var(--gold);font-weight:700}
+  .run li b{color:#fff}
+
+  /* STICKY BAR */
+  .bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 20px rgba(14,58,92,.1);padding:12px 0;z-index:50}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .bar .count{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-size:14px;color:var(--navy)}
+  .bar .count b{color:var(--gold-d);font-size:20px}
+  .bar .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font-family:'Oswald';text-transform:uppercase;letter-spacing:1px;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:8px;border:none;cursor:pointer;transition:.15s}
+  .btn-p{background:var(--gold);color:var(--navy-d)} .btn-p:hover{background:var(--gold-d)}
+  .btn-s{background:var(--mist);color:var(--navy);border:1px solid var(--line)} .btn-s:hover{background:#E9EEF2}
+  body{padding-bottom:78px}
+
+  .foot{text-align:center;color:var(--slate);font-size:12px;padding:20px 0 8px}
+  .bracket{background:#FFF4D6;color:#8A6A00;padding:0 4px;border-radius:3px;font-style:italic}
+
+  @media print{
+    .bar,.cover:before,.ans-toggle{display:none}
+    body{background:#fff;padding-bottom:0}
+    .q:not(.sel){display:none}
+    .q.sel{border:1px solid #ccc;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+    .q.sel .ans{display:block!important}
+    .q .chk{display:none}
+    .run,.strategy{break-inside:avoid}
+    .print-hide{display:none}
+  }
+  @media(max-width:640px){.cover h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="kick">Goodwill Financial · Living Benefits Team</div>
+    <h1>On-Camera Interview<br>Questions + Answers</h1>
+    <p>Questions for a host to ask Vytas — each with draft talking points in your voice. Built to do double duty: win clients, build trust in immigrant communities, and recruit the next 50 agents.</p>
+    <div class="meta">Tap the box to add to your shot list · Tap "Talking points" to see the answer · June 2026</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="strategy">
+    <h2>The strategy</h2>
+    <p>The strongest questions do <b>double duty</b> — your immigrant story is the one thread that pulls clients, prospects, AND future agents at once.</p>
+    <p>Every audience is really asking the same three things: <b>"Can I trust this person? Do they understand my situation? Will they give me straight answers?"</b> Your origin — immigrant who built it for immigrants, lives what he sells — answers all three before you mention a product.</p>
+    <p>Build the recording around <b>one origin story + a few targeted branches.</b> Pick 6–8, not all. Questions marked <span class="tag dd" style="margin:0">DOUBLE DUTY</span> work across every audience.</p>
+    <div class="howto"><b>About the answers:</b> these are draft talking points in your voice — say them your own way. Anything highlighted like <span class="bracket">[ your real story here ]</span> is a spot only you can fill — a specific client, a name, a number. Don't read them word-for-word; the camera rewards real over rehearsed.</div>
+  </div>
+
+  <!-- SIGNATURE -->
+  <div class="sec sig">
+    <div class="sec-head"><span class="dot"></span><h2>The 5 signature questions</h2></div>
+    <p class="sec-sub">Lead with these. They hit clients, prospects and recruits at the same time.</p>
+
+    <div class="q"><div class="chk"></div><div class="body">
+      <div class="qt">You came to this country as an immigrant. What did "financial security" mean to your family back then — and what does it mean now?</div>
+      <div class="note">The single best opener. Relatable to clients, inspiring to recruits, trust-building for ethnic communities.</div>
+      <span class="tag dd">Double duty</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>When I came here, security meant one thing: a paycheck. If I worked, we ate. If I stopped, we didn't. Nobody ever sat my family down and talked about protecting what we were building — because we weren't building anything yet, we were surviving. Today security means something completely different. It means if something happens to me, my wife and kids don't lose the life we built. It means money working for us, tax-free, while we sleep. That gap — between just surviving and actually being protected — that's the whole reason this company exists. I lived on the wrong side of that gap. I don't want other families stuck there.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body">
+      <div class="qt">Why do you sell <i>protection</i> — not just investments, or something easier to sell?</div>
+      <div class="note">Your "why." Recruits lean in; clients learn you're not a product-pusher.</div>
+      <span class="tag dd">Double duty</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Because I've seen what happens when a family has no protection and life doesn't go as planned. Investments make you money. Protection keeps your family whole when something goes wrong. And here's what most people don't realize — with living benefits, it's both. You build money you can use while you're alive, tax-free, and your family is covered if you're not. Is it easier to sell stocks or some gimmick? Sure. But I don't want easy. I want my client to call me in 20 years and say, "Vytas, thank you — that decision saved us."</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body">
+      <div class="qt">Most people meet you because something went wrong — or almost did. What's a moment that changed how you see this work?</div>
+      <div class="note">The living-benefits emotional core. "Life is fragile," told respectfully.</div>
+      <span class="tag sig">Signature</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>I'll never forget <span class="bracket">[ a specific family — someone who got sick, passed away, or used a living benefit ]</span>. That family didn't need a lecture about money. They needed a check, and they needed it fast. That day this stopped being "insurance" to me. It's the difference between a family that recovers and a family that falls apart. Once you've sat in that living room, you can't un-see it — and you stop letting people say "I'll think about it" for two years.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body">
+      <div class="qt">You serve families in four languages. Why does that matter when someone's making a decision this big?</div>
+      <div class="note">Your sharpest differentiator. Speaks directly to ethnic communities.</div>
+      <span class="tag dd">Double duty</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Because you don't make the most important financial decision of your life in your second language. People nod along in English, then go home confused and do nothing. When I sit with a Lithuanian, Ukrainian, Russian or Polish family and we talk in their language — the walls come down. They ask the real questions. They tell me the truth about their money. That's when I can actually help. Trust doesn't happen in translation. It happens in your mother tongue.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body">
+      <div class="qt">You're bringing on 50 new agents this year. What are you actually building — and who's it for?</div>
+      <div class="note">Pure recruiting, but clients hear ambition and mission.</div>
+      <span class="tag sig">Signature</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>I'm building a team that can protect more families than I ever could alone. Here's the math that keeps me up at night: every agent I train protects dozens of families a year. Fifty agents — that's hundreds, eventually thousands of families who don't fall apart when life hits them. I can sell policies my whole life and reach a few hundred people. Or I can build leaders and reach generations. That's the mission. I'm not hiring salespeople. I'm building protectors.</div></div></div>
+  </div>
+
+  <!-- CLIENTS -->
+  <div class="sec cli">
+    <div class="sec-head"><span class="dot"></span><h2>For clients &amp; prospects</h2></div>
+    <p class="sec-sub">Trust + education. Plain language beats polish.</p>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">What's the biggest myth people believe about life insurance?</div><span class="tag cli">Client</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>That it's money you only get when you die. That's the old way of thinking. The biggest myth is that life insurance is <em>for your death</em>. Today's living benefits — you use them while you're alive. Cash for retirement, tax-free. Money if you get critically ill. A policy that works for you at 50, not just for your family at 85. People are walking around protecting themselves with a tool they think only pays out at a funeral. That myth costs families real money.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">Living benefits — you can use the policy <i>while you're alive</i>. Explain it like I'm sitting at your kitchen table.</div><div class="note">Forces plain language — the #1 trust skill.</div><span class="tag cli">Client</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Okay. Picture a bucket you put money into every month. That bucket grows — and it's tied to the market, so when the market goes up you gain, but when it crashes, you don't lose a dollar. Now: if you get cancer or have a heart attack, you can pull money out of that bucket to pay your bills — while you're alive. When you retire, you can take income out of it, and the IRS doesn't tax it. And if you pass, whatever's left goes to your family tax-free. One tool. Alive, sick, or gone — it covers you. That's living benefits.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">Tell me about a family who was glad they had this. And one who wished they had.</div><span class="tag cli">Client</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>I've got a family who <span class="bracket">[ used a living benefit during an illness — kept their house, paid the bills ]</span> — one policy held their whole life together. And I've got the other side: a family that came to me <span class="bracket">[ too late, after the diagnosis ]</span>, when nothing could be issued anymore. Both stories live in my head. One is why I do this. The other is why I don't let anybody "wait until next year."</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">Tax-free retirement income — is that real, or too good to be true?</div><span class="tag cli">Client</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>It's real — and it's been in the tax code for decades. The wealthy have used it forever. It's not a loophole and it's not a gimmick. It's a properly structured life insurance policy — an IUL — that the IRS treats as tax-free income when it's built right. The catch? It has to be structured correctly, and most people have just never had it explained to them. "Too good to be true" usually means nobody ever showed you how it actually works. Let me show you.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">What's the difference between what an insurance <i>salesman</i> does and what <i>you</i> do?</div><span class="tag cli">Client</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>A salesman wants the sale today. I want the phone call in 20 years. A salesman sells you the product that pays him the most. I build the plan that protects you the most — and a lot of the time that means I tell people to do <em>less</em>, not more. I'm an independent broker. I don't work for one insurance company; I work for the family sitting in front of me. That's the difference, and honestly, you feel it in the first meeting.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">What do the big national companies miss about families like the ones you serve?</div><span class="tag cli">Client</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>The big companies see a policy. I see a family. They have a call center; I have a phone you can actually call, where someone who speaks your language picks up. They don't understand why an immigrant family keeps cash under the mattress, or why they don't trust banks. I do — because I <em>was</em> that family. You can't serve people you don't understand. We understand, because we are them.</div></div></div>
+  </div>
+
+  <!-- AGENTS -->
+  <div class="sec agt">
+    <div class="sec-head"><span class="dot"></span><h2>For prospective agents</h2></div>
+    <p class="sec-sub">Recruiting. Honesty here builds more trust than hype.</p>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">What kind of person actually <i>thrives</i> in this business — and who doesn't?</div><span class="tag agt">Recruiting</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Who thrives: people who care more about the family across the table than the commission. People who are coachable, who show up, who can hear "no" and keep going. You don't need a finance degree — I'll teach you the products. Who doesn't: people who want easy money fast. This isn't a lottery ticket, it's a craft. If you want to get rich by Friday, this isn't it. If you want to build something real and help people while you do it — come talk to me.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">Someone watching this has a steady job but feels stuck. What would you tell them?</div><span class="tag agt">Recruiting</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>I get it — a steady paycheck feels safe. But ask yourself one question: is there a ceiling? In most jobs you trade your hours for a number somebody else decides. Here, your income is decided by how many families you help. There's no ceiling. I'm not telling you to quit tomorrow. Start on the side. Help a few families. See if it lights you up. Worst case, you learned how to protect your own family. Best case, it changes your life.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">What does a real first year look like — the money, the hours, and the hard parts?</div><span class="tag agt">Recruiting</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Let me be honest, because nobody else is. Year one is hard. You're learning the products, you're building a pipeline, some weeks are great and some are quiet. The money follows the work — it's not instant. But here's what's also true: by the end of year one, done right, people are earning more than their old job and they <em>own</em> it. No boss. No ceiling. When we sit down I'll show you the real numbers — no hype, both sides.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">Can someone do this part-time, with a family, or while still learning English?</div><div class="note">Speaks straight to immigrant recruits.</div><span class="tag dd">Double duty</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Yes — and some of my best people started exactly there. Part-time, around their job, around their kids. English still a work in progress — and that's actually an advantage, because they serve their own community in their own language. This business doesn't care where you came from or what your accent is. It cares whether you show up for people. If you can do that, we build around your life.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">What do you wish someone had told you on day one?</div><span class="tag agt">Recruiting</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>That this is a marathon, not a sprint — and that the relationships matter more than any single sale. I wish someone had told me to slow down and serve, because the money comes from trust, and trust takes time. And one more thing: invest in yourself. The best agents never stop learning. Day-one me was in a hurry. Day-one me should've been patient.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">How much of this job is selling — and how much is helping?</div><span class="tag agt">Recruiting</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>If you're doing it right, it's 90% helping. The selling takes care of itself when you genuinely solve someone's problem. The day you start pushing products, you've already lost. I tell my agents: forget you're selling anything. Sit down, understand the family, find the gap, fill it. The "sale" is just the moment they say yes to being protected. Help first — always.</div></div></div>
+  </div>
+
+  <!-- ETHNIC -->
+  <div class="sec eth">
+    <div class="sec-head"><span class="dot"></span><h2>For ethnic &amp; immigrant communities</h2></div>
+    <p class="sec-sub">The trust gap — your home turf.</p>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">A lot of immigrant families don't trust financial companies. Why should they trust this — and you?</div><span class="tag dd">Double duty</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Because I'm not a stranger to you. I came here the same way a lot of you did — with a suitcase and a hope. I know what it's like to not trust the bank, to keep cash hidden, to feel like the system wasn't built for you. I built this company for <em>us</em>. We speak your language. We've sat where you sit. You don't have to trust the whole industry — just start by trusting someone who's been exactly where you are.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">What's the financial mistake you see immigrant families make over and over?</div><span class="tag eth">Community</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>They protect their car and their phone, but not their income or their family. They'll insure a $20,000 car and leave a million-dollar life completely uninsured. And they wait — "next year, when we have more." But protection is cheapest when you're young and healthy, and life doesn't wait for next year. The second mistake: keeping everything in cash, losing to inflation, because nobody ever taught them money can grow safely. That's exactly what we fix.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">Our communities work hard but often don't plan ahead. Why do you think that is?</div><span class="tag eth">Community</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Because back home, planning ahead was a luxury — you survived this week. That mindset crosses the ocean with us. We work, we send money home, we take care of today. Nobody in our families talked about retirement income or tax-free strategies, because nobody had access to them. It's not a character flaw — it's a knowledge gap. My job is to close it, in a language they understand, without ever making them feel small for not knowing.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">You built this helping people who came here the way you did. What do they need most?</div><span class="tag eth">Community</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>Someone who tells them the truth and doesn't talk down to them. Information in their own language. And a plan that actually fits a real immigrant family — where money goes to parents back home, where the business <em>is</em> the retirement plan, where one breadwinner carries everyone. The big firms don't build for that family. We do — because that's our family too.</div></div></div>
+  </div>
+
+  <!-- FAMILY -->
+  <div class="sec fam">
+    <div class="sec-head"><span class="dot"></span><h2>Faith &amp; family</h2></div>
+    <p class="sec-sub">Your brand. Powerful — use sparingly.</p>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">Your daughters are in almost every photo. How does being a dad change how you sell protection?</div><span class="tag fam">Personal</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>My kids are the reason I understand this business in my gut. When I talk to a father about protecting his family, I'm not reciting a script — I'm thinking about my own girls <span class="bracket">[ name them if you want: Emma, Thelma, Luna ]</span>. Being a dad means I can't sell something I wouldn't put on my own family. Everything I recommend, I own myself. That's the test: would I do this for my own kids? If the answer is no, I don't offer it to yours.</div></div></div>
+
+    <div class="q"><div class="chk"></div><div class="body"><div class="qt">You talk about faith and gratitude openly. How does that show up in how you run the business?</div><span class="tag fam">Personal</span><button class="ans-toggle">▸ Talking points</button>
+      <div class="ans"><span class="lab">Your answer</span>I believe I've been given a lot — a country that took me in, a family, a chance to build something. Faith keeps me grateful, and gratitude keeps me honest. I treat clients the way I'd want my own family treated, because I believe that comes back around. This isn't just business to me — it's a calling to protect people. The money is a result of doing that right. It was never the point.</div></div></div>
+  </div>
+
+  <!-- RUN IT -->
+  <div class="run">
+    <h2>How to run the recording</h2>
+    <ul>
+      <li><b>Pick 6–8, not all.</b> Open with the origin question, close with recruiting or a family question.</li>
+      <li><b>Best clips double-dip.</b> One strong "why protection" answer is a client ad AND a recruiting ad — cut it both ways.</li>
+      <li><b>Tell the host:</b> ask short, let you tell stories. Your edge is authenticity, not polished answers.</li>
+      <li><b>Mirror your content logic:</b> human hook first, protection message second.</li>
+      <li><b>Language versions:</b> record your top 3–4 answers in LT / UA / RU / PL too. Content no competitor can copy.</li>
+      <li><b>The answers are scaffolding.</b> Read them once, then put them away and talk to the camera like it's a client at your table.</li>
+    </ul>
+  </div>
+
+  <div class="foot print-hide">Goodwill Financial, Inc. · Living Benefits Team · Protect Today — Prepare for Tomorrow</div>
+</div>
+
+<!-- STICKY BAR -->
+<div class="bar">
+  <div class="wrap">
+    <div class="count">Shot list: <b id="cnt">0</b> selected</div>
+    <div class="actions">
+      <button class="btn btn-s" onclick="toggleAllAns()">Expand all answers</button>
+      <button class="btn btn-s" onclick="clearAll()">Clear</button>
+      <button class="btn btn-p" onclick="window.print()">Print shot list + answers</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var cards=document.querySelectorAll('.q');
+  function refresh(){document.getElementById('cnt').textContent=document.querySelectorAll('.q.sel').length;}
+  cards.forEach(function(c){
+    var chk=c.querySelector('.chk');
+    chk.addEventListener('click',function(e){e.stopPropagation();c.classList.toggle('sel');refresh();});
+    var tog=c.querySelector('.ans-toggle');
+    if(tog){tog.addEventListener('click',function(e){e.stopPropagation();c.classList.toggle('open');
+      tog.textContent=c.classList.contains('open')?'▾ Hide answer':'▸ Talking points';});}
+  });
+  function clearAll(){cards.forEach(function(c){c.classList.remove('sel');});refresh();}
+  var allOpen=false;
+  function toggleAllAns(){
+    allOpen=!allOpen;
+    cards.forEach(function(c){
+      var tog=c.querySelector('.ans-toggle');if(!tog)return;
+      if(allOpen){c.classList.add('open');tog.textContent='▾ Hide answer';}
+      else{c.classList.remove('open');tog.textContent='▸ Talking points';}
+    });
+    event.target.textContent=allOpen?'Collapse all answers':'Expand all answers';
+  }
+</script>
+</body>
+</html>
